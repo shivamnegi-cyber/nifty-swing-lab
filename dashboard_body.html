@@ -68,6 +68,16 @@
   .note-box b{color:var(--fg)}
   footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted)}
   code{font-family:var(--font-mono);background:var(--surface2);padding:1px 6px;border-radius:5px;font-size:.84em}
+  .tile[title],.kv[title],th[title],.pill[title]{cursor:help}
+  .plain{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--border));
+    border-radius:14px;padding:16px 18px;font-size:.95rem;line-height:1.6}
+  .plain b{color:var(--fg)}
+  .gloss{display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+  @media(max-width:640px){.gloss{grid-template-columns:1fr}}
+  .gloss .term{font-weight:600;color:var(--fg);font-size:.9rem}
+  .gloss .def{color:var(--muted);font-size:.86rem;margin-top:1px}
+  details.gloss-wrap summary{cursor:pointer;font-weight:600;color:var(--accent);list-style:none}
+  details.gloss-wrap summary::-webkit-details-marker{display:none}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -78,6 +88,10 @@
     <h1>NIFTY Swing Lab</h1>
     <div class="sub" id="subtitle"></div>
   </header>
+
+  <section id="plain-sec">
+    <div class="plain" id="plain-summary"></div>
+  </section>
 
   <section id="perf">
     <div class="sechead">
@@ -164,6 +178,20 @@
         <thead><tr><th>Stock</th><th>In (date · price)</th><th>Out (date · price)</th><th>Exit</th><th>Shares</th><th>P&amp;L</th></tr></thead>
         <tbody></tbody>
       </table>
+    </div>
+  </section>
+
+  <section id="glossary-sec">
+    <div class="sechead">
+      <div class="eyebrow">Plain-English dictionary</div>
+      <h2>What the words &amp; short forms mean</h2>
+      <div class="sub">Every term on this page, in simple words. You can also hover any metric tile or row to see its meaning.</div>
+    </div>
+    <div class="card">
+      <details class="gloss-wrap" open>
+        <summary>Show / hide the dictionary</summary>
+        <div id="glossary" style="margin-top:14px"></div>
+      </details>
     </div>
   </section>
 
@@ -278,6 +306,79 @@ document.querySelector('#trades-table tbody').innerHTML = p.closed_trades.length
   ? [...p.closed_trades].reverse().map(t=>`<tr><td>${t.ticker}</td><td class="mono">${t.entry_date}<br><span style="color:var(--muted)">₹${inr.format(t.entry_price)}</span></td><td class="mono">${t.exit_date}<br><span style="color:var(--muted)">₹${inr.format(t.exit_price)}</span></td><td><span class="pill ${rpill[t.reason]||'mid'}">${t.reason}</span></td><td class="mono">${t.shares}</td><td class="mono ${cls(t.pnl_abs)}">${smoney(t.pnl_abs)}<br><span style="color:var(--muted)">${sign(t.pnl_pct,1)}%</span></td></tr>`).join('')
   : '<tr><td colspan="6" style="color:var(--muted)">No completed trades yet — positions are still open.</td></tr>';
 
+// ---- plain-English dictionary (short forms explained simply) ----
+const GLOSS = {
+  "CAGR": "Compound Annual Growth Rate — the average yearly growth. +10% means it grew about 10% every year on average.",
+  "Sharpe": "Reward for the risk taken. Above 1 is good, above 2 is excellent. Higher means smoother, steadier gains.",
+  "Sortino": "Like Sharpe, but only counts the bad (downside) swings. Higher is better.",
+  "Max drawdown": "The worst drop from a high point to a later low. −20% means it once fell 20% from its peak. Smaller is safer.",
+  "Max DD": "Short for Max Drawdown — the worst peak-to-low fall. Smaller (less negative) is safer.",
+  "Calmar": "Yearly return divided by the worst drop. Higher means more reward for the pain. Above 0.5 is decent.",
+  "Profit factor": "Total money won ÷ total money lost. Above 1 means winners outweigh losers.",
+  "Expectancy / trade": "The average profit you can expect from each trade, after costs.",
+  "Avg win": "Average money made on a trade that wins.",
+  "Avg loss": "Average money lost on a trade that loses.",
+  "Annual volatility": "How much the value swings over a year. Higher means a bumpier ride.",
+  "Completed trades": "Trades that have been fully opened and then closed.",
+  "Win rate": "The share of closed trades that made money.",
+  "Portfolio value": "What your ₹20,000 of paper money is worth right now.",
+  "Total P&L": "Profit & Loss — how much you are up or down overall.",
+  "Open positions": "Stocks you are holding right now, out of the maximum allowed.",
+  "Green days": "Days the portfolio went up, out of total trading days.",
+  "Entry": "The price you bought the stock at.",
+  "Stop": "Stop-loss — an automatic sell price below your entry, to cap a loss.",
+  "Target": "An automatic sell price above your entry, to lock in a profit.",
+  "Now": "The stock's latest price.",
+  "Unrealised": "Profit or loss on stocks you still hold — not banked until you sell.",
+  "Realised": "Profit or loss already banked from stocks you have sold.",
+  "ATR": "Average True Range — how much a stock normally moves in a day. Used to place the stop a sensible distance away.",
+  "RSI": "A 0–100 momentum gauge. Above 50 means recent momentum is positive.",
+  "EMA 20/50": "Two trend lines (20-day and 50-day averages). The strategy buys only when the fast 20 is above the slow 50.",
+  "TRI": "Total Return Index — a benchmark that includes dividends, so it's a fair comparison.",
+  "STOP (exit)": "The trade closed because price hit the stop-loss.",
+  "TARGET (exit)": "The trade closed because price hit the profit target.",
+  "TREND (exit)": "The trade closed because the uptrend ended (the signal turned off).",
+  "Benchmark": "A yardstick to beat — here, simply holding the Nifty index or all the stocks instead of trading.",
+};
+
+// plain-English summary of where things stand
+(function(){
+  const up = p.pnl_abs >= 0;
+  document.getElementById('plain-summary').innerHTML =
+    `<b>In plain words:</b> You began with ${money(p.capital)} of pretend (paper) money on ${p.start}. ` +
+    `It is now worth <b>${money(p.value)}</b> — ${up?'up':'down'} ${smoney(p.pnl_abs)} (${sign(p.pnl_pct)}%). ` +
+    `You are holding <b>${p.open_positions} of ${p.top_k}</b> possible stocks, with <b>${p.n_closed}</b> trade${p.n_closed===1?'':'s'} finished so far. ` +
+    `Every trade carries an automatic stop-loss and profit target. ` +
+    `This is still a short sample, so treat it as a dress rehearsal, not proof — the real test is whether it beats the Nifty over many months, after costs. ` +
+    `New to the terms below? Scroll down to the plain-English dictionary.`;
+})();
+
+// fill the dictionary
+document.getElementById('glossary').innerHTML =
+  `<div class="gloss">` +
+  Object.entries(GLOSS).map(([k,v])=>`<div><div class="term">${k}</div><div class="def">${v}</div></div>`).join('') +
+  `</div>`;
+
+// hover tooltips: match each tile / quality row label to the dictionary
+document.querySelectorAll('.tile').forEach(el=>{
+  const k = el.querySelector('.k')?.textContent.trim();
+  if (k && GLOSS[k]) el.title = GLOSS[k];
+});
+document.querySelectorAll('#quality .kv').forEach(el=>{
+  const k = el.querySelector('.l')?.textContent.trim();
+  if (k && GLOSS[k]) el.title = GLOSS[k];
+});
+// tooltips on benchmark + holdings column headers
+document.querySelectorAll('th').forEach(th=>{
+  const k = th.textContent.trim();
+  if (GLOSS[k]) th.title = GLOSS[k];
+});
+// tooltips on the exit-reason pills in the trade log
+document.querySelectorAll('#trades-table .pill').forEach(el=>{
+  const k = el.textContent.trim() + " (exit)";
+  if (GLOSS[k]) el.title = GLOSS[k];
+});
+
 document.getElementById('footer').innerHTML =
-  `Data: Yahoo Finance adjusted prices (dividends + splits included) · costs: brokerage, STT, exchange &amp; SEBI charges, stamp duty, GST, slippage · simulated orders only.<br>TRI figures are dividend-adjusted ETF proxies, not official index TRI. Educational tool, not investment advice.`;
+  `Data: Yahoo Finance adjusted prices (dividends + splits included), auto-checked for bad one-day price glitches and repaired so a single bad tick can't distort your results · costs: brokerage, STT, exchange &amp; SEBI charges, stamp duty, GST, slippage · simulated orders only.<br>TRI figures are dividend-adjusted ETF proxies, not official index TRI. Educational tool, not investment advice.`;
 </script>

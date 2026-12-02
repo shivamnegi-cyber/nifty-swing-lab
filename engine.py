@@ -113,6 +113,44 @@ def _yf_download_retry(tickers, period):
     return raw
 
 
+def _clean_ohlc(df, spike_rev=0.25, spike_last=0.35):
+    """Repair one-day bad price ticks before anything values on them.
+
+    Two glitch patterns are caught (this is what caused the fake 30-Nov crash,
+    where one holding's price briefly collapsed and then recovered):
+      - an INTERIOR day that jumps > spike_rev and reverses the next day — a
+        spike-and-revert is a data error, not a real move, so it's repaired to
+        the average of its neighbours;
+      - the LATEST bar (which has no next day to confirm), if it jumps more than
+        spike_last vs the prior close — treated as a bad tick and rolled back to
+        the prior close (conservative: counts the day as flat, never a fake crash).
+    Repairing here means the portfolio value, daily P&L and max-drawdown metric
+    can't be distorted by a single bad price from the free data feed.
+    """
+    df = df.copy()
+    cols = ["Open", "High", "Low", "Close"]
+    c = df["Close"].to_numpy(dtype=float)
+    n = len(c)
+    if n < 3:
+        return df
+    for i in range(1, n - 1):
+        if c[i - 1] <= 0 or c[i] <= 0:
+            continue
+        r1 = c[i] / c[i - 1] - 1
+        r2 = c[i + 1] / c[i] - 1
+        if abs(r1) > spike_rev and r1 * r2 < 0 and abs(r2) > spike_rev * 0.6:
+            good = (c[i - 1] + c[i + 1]) / 2.0
+            scale = good / c[i] if c[i] else 1.0
+            for col in cols:
+                df.iat[i, df.columns.get_loc(col)] *= scale
+            c[i] = good
+    if n >= 2 and c[-2] > 0 and c[-1] > 0 and abs(c[-1] / c[-2] - 1) > spike_last:
+        scale = c[-2] / c[-1]
+        for col in cols:
+            df.iat[n - 1, df.columns.get_loc(col)] *= scale
+    return df
+
+
 def download_prices(tickers, period="5y"):
     raw = _yf_download_retry(tickers, period)
     data = {}
@@ -120,7 +158,7 @@ def download_prices(tickers, period="5y"):
         try:
             sub = raw[t][["Open", "High", "Low", "Close", "Volume"]].dropna()
             if len(sub) > 250:
-                data[t] = sub
+                data[t] = _clean_ohlc(sub)
         except Exception:
             pass
     return data
