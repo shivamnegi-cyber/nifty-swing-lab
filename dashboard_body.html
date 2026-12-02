@@ -137,11 +137,12 @@
     <div class="sechead">
       <div class="eyebrow">Open positions</div>
       <h2>Holdings — with stop &amp; target</h2>
-      <div class="sub">Every live position carries a stop-loss and a target, exactly like a Groww bracket order.</div>
+      <div class="sub">Every live position carries a stop-loss and a target, exactly like a Groww bracket order. Prices shown are each stock's <b>last daily close</b> (free end-of-day data), not a live intraday tick — so during market hours they can differ from Google, which updates live.</div>
+      <div class="sub" id="asset-mix" style="margin-top:6px"></div>
     </div>
     <div class="card scroll">
       <table id="holdings-table">
-        <thead><tr><th>Stock</th><th>Shares</th><th>Entry</th><th>Stop</th><th>Target</th><th>Now</th><th>Unrealised</th></tr></thead>
+        <thead><tr><th>Stock</th><th>Shares</th><th>Entry</th><th>Stop</th><th>Target</th><th>Last close</th><th>Unrealised</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -240,7 +241,7 @@ document.getElementById('quality').innerHTML = quality.map(([l,v])=>
 
 new Chart(document.getElementById('btcurve'),{
   type:'line',
-  data:{labels:b.curve.dates,datasets:[{label:'Strategy (₹20k, after costs)',data:b.curve.value,
+  data:{labels:b.curve.dates,datasets:[{label:`Strategy (${money(p.capital)}, after costs)`,data:b.curve.value,
     borderColor:css('--accent'),borderWidth:1.8,pointRadius:0,tension:.12,fill:true,
     backgroundColor:'color-mix(in srgb,'+css('--accent')+' 12%, transparent)'}]},
   options:{responsive:true,maintainAspectRatio:false,
@@ -278,9 +279,19 @@ const ltiles=[
 document.getElementById('live-tiles').innerHTML = ltiles.map(t=>
   `<div class="tile"><div class="k">${t.k}</div><div class="v ${t.c}">${t.v}</div><div class="note">${t.n}</div></div>`).join('');
 
+const METALS = {GOLDBEES:'Gold', SILVERBEES:'Silver', GOLD1:'Gold', SETFGOLD:'Gold'};
+const assetTag = t => METALS[t]
+  ? `<span class="pill mid" style="margin-left:6px;font-size:.62rem">${METALS[t]}</span>`
+  : '';
 document.querySelector('#holdings-table tbody').innerHTML = p.holdings.length
-  ? p.holdings.map(h=>`<tr><td>${h.ticker}</td><td class="mono">${h.shares}</td><td class="mono">₹${inr.format(h.entry)}</td><td class="mono neg">₹${inr.format(h.stop)}</td><td class="mono pos">₹${inr.format(h.target)}</td><td class="mono">₹${inr.format(h.price)}</td><td class="mono ${cls(h.unreal_abs)}">${smoney(h.unreal_abs)} (${sign(h.unreal_pct,1)}%)</td></tr>`).join('')
+  ? p.holdings.map(h=>`<tr><td>${h.ticker}${assetTag(h.ticker)}</td><td class="mono">${h.shares}</td><td class="mono">₹${inr.format(h.entry)}</td><td class="mono neg">₹${inr.format(h.stop)}</td><td class="mono pos">₹${inr.format(h.target)}</td><td class="mono">₹${inr.format(h.price)}</td><td class="mono ${cls(h.unreal_abs)}">${smoney(h.unreal_abs)} (${sign(h.unreal_pct,1)}%)</td></tr>`).join('')
   : '<tr><td colspan="7" style="color:var(--muted)">Flat — no open positions right now.</td></tr>';
+// asset mix line
+const nMetal = p.holdings.filter(h=>METALS[h.ticker]).length;
+const mixEl = document.getElementById('asset-mix');
+if (mixEl) mixEl.textContent = p.holdings.length
+  ? `Asset mix: ${p.holdings.length - nMetal} equity · ${nMetal} gold/silver ETF. Metals are added for diversification — they often move differently from stocks, smoothing the ride.`
+  : '';
 
 // ---- calendar ----
 document.getElementById('cal-sub').textContent =
@@ -328,7 +339,7 @@ const GLOSS = {
   "Entry": "The price you bought the stock at.",
   "Stop": "Stop-loss — an automatic sell price below your entry, to cap a loss.",
   "Target": "An automatic sell price above your entry, to lock in a profit.",
-  "Now": "The stock's latest price.",
+  "Last close": "The stock's most recent daily closing price (free end-of-day data). Not a live intraday tick, so it can differ from Google during market hours.",
   "Unrealised": "Profit or loss on stocks you still hold — not banked until you sell.",
   "Realised": "Profit or loss already banked from stocks you have sold.",
   "ATR": "Average True Range — how much a stock normally moves in a day. Used to place the stop a sensible distance away.",
@@ -339,6 +350,9 @@ const GLOSS = {
   "TARGET (exit)": "The trade closed because price hit the profit target.",
   "TREND (exit)": "The trade closed because the uptrend ended (the signal turned off).",
   "Benchmark": "A yardstick to beat — here, simply holding the Nifty index or all the stocks instead of trading.",
+  "ETF": "Exchange-Traded Fund — a basket, or a commodity like gold, that trades on the exchange like a single stock.",
+  "GOLDBEES": "An NSE-listed gold ETF — a way to hold gold that trades like a stock and can be bought via the Groww API.",
+  "SILVERBEES": "An NSE-listed silver ETF — holds silver, trades like a stock, API-tradable.",
 };
 
 // plain-English summary of where things stand

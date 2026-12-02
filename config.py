@@ -20,7 +20,7 @@ MODE = os.getenv("MODE", "paper").lower()            # backtest | paper | live
 # ---- strategy / portfolio (change via env if you want) ----
 STRATEGY = os.getenv("STRATEGY", "trend_rsi_vol")
 UNIVERSE = os.getenv("UNIVERSE", "nifty100")
-CAPITAL = float(os.getenv("CAPITAL", "20000"))
+CAPITAL = float(os.getenv("CAPITAL", "30000"))
 TOP_K = int(os.getenv("TOP_K", "5"))
 RISK_PCT = float(os.getenv("RISK_PCT", "0.01"))      # risk 1% of equity per trade
 LIVE_START = os.getenv("LIVE_START", "2026-11-13")   # first trading day — starts from zero here

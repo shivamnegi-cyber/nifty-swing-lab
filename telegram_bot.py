@@ -47,30 +47,77 @@ def _rupees(x):
     return f"₹{x:,.0f}"
 
 
-def morning_text(ctx):
-    pos = ctx.get("open_positions", [])
-    pos_lines = "\n".join(f"  • {h['ticker']}: {h['shares']} sh @ ₹{h['entry']}" for h in pos) or "  • none"
+_METALS = {"GOLDBEES": "Gold", "SILVERBEES": "Silver", "GOLD1": "Gold", "SETFGOLD": "Gold"}
+
+
+def _mix(pos):
+    n_metal = sum(1 for h in pos if h["ticker"] in _METALS)
+    return f"{len(pos)-n_metal} equity · {n_metal} gold/silver"
+
+
+def _pos_lines(pos):
+    return "\n".join(
+        f"  • {h['ticker']}{' ['+_METALS[h['ticker']]+']' if h['ticker'] in _METALS else ''}: "
+        f"{h['shares']} sh @ ₹{h['entry']}, now ₹{h['price']}"
+        for h in pos) or "  • none"
+
+
+# 1) OPEN (~09:15) — readiness check: everything cross-checked, system ready
+def open_text(ctx):
     warn = ctx.get("warnings") or []
-    warn_lines = "\n".join(f"  ⚠️ {w}" for w in warn) or "  none"
+    all_ok = not warn
+    head = "✅ All checks passed — system ready." if all_ok else "⚠️ Ready, with notes below."
+    warn_lines = "\n".join(f"  ⚠️ {w}" for w in warn)
     return (
-        f"🌅 <b>Morning report — {ctx['date']}</b>\n"
-        f"Session: <b>{ctx['session']}</b>  |  Mode: <b>{ctx['mode']}</b>\n"
-        f"System: {ctx['system']}  |  Data: {ctx['data']}\n"
-        f"Stocks monitored: {ctx['n_stocks']}\n"
-        f"Paper capital: {_rupees(ctx['capital'])}  |  Value: {_rupees(ctx['value'])}\n"
-        f"Yesterday P&L: {ctx['yday_pnl']}\n"
-        f"Open positions ({len(pos)}):\n{pos_lines}\n"
-        f"Strategy: {ctx['strategy']}  |  Risk/trade: {ctx['risk_pct']}%  "
-        f"| Stop {ctx['atr_stop']}×ATR / Target {ctx['atr_target']}×ATR\n"
-        f"Warnings:\n{warn_lines}"
+        f"🌅 <b>Market open — {ctx['date']}</b>\n"
+        f"{head}\n"
+        f"Mode: <b>{ctx['mode']}</b>  |  System: {ctx['system']}\n"
+        f"Data feed: {ctx['data']}\n"
+        f"Instruments monitored: {ctx['n_stocks']} (stocks + gold/silver ETFs)\n"
+        f"Capital: {_rupees(ctx['capital'])}  |  Portfolio value: {_rupees(ctx['value'])}\n"
+        f"Holding {len(ctx['open_positions'])} ({_mix(ctx['open_positions'])}), each with stop-loss &amp; target.\n"
+        f"Strategy: {ctx['strategy']} · {ctx['risk_pct']}% risk/trade · "
+        f"stop {ctx['atr_stop']}×ATR / target {ctx['atr_target']}×ATR.\n"
+        + (f"Notes:\n{warn_lines}" if warn else "Everything cross-checked. Have a good day.")
+    )
+
+
+# 2) MIDDAY (~12:00) — what's happening so far today
+def midday_text(ctx):
+    pos = ctx["open_positions"]
+    return (
+        f"🕛 <b>Midday update — {ctx['date']}</b>\n"
+        f"System: {ctx['system']}  |  figures as of last close {ctx['asof']}\n"
+        f"Portfolio: <b>{_rupees(ctx['value'])}</b> ({ctx['total_pnl_pct']} overall)\n"
+        f"Today so far: {ctx['day_pnl']} · {ctx['trades_today']} trade(s) "
+        f"(in {ctx['entries_today']}, out {ctx['exits_today']})\n"
+        f"Holding {len(pos)} ({_mix(pos)}):\n{_pos_lines(pos)}\n"
+        f"Missed/rejected signals today: {ctx['missed']}"
+    )
+
+
+# 3) PRECLOSE (~15:00) — status just before the 15:30 close
+def preclose_text(ctx):
+    pos = ctx["open_positions"]
+    return (
+        f"🔔 <b>Before the close — {ctx['date']}</b>\n"
+        f"System: {ctx['system']}\n"
+        f"Portfolio: <b>{_rupees(ctx['value'])}</b> ({ctx['total_pnl_pct']} overall)\n"
+        f"Day so far: {ctx['day_pnl']} · {ctx['trades_today']} trade(s) today\n"
+        f"Realised: {ctx['realised']}  |  Unrealised: {ctx['unrealised']}\n"
+        f"Carrying {len(pos)} position(s) overnight ({_mix(pos)}):\n{_pos_lines(pos)}\n"
+        f"All stops &amp; targets remain active."
     )
 
 
 def evening_text(ctx):
     pos = ctx.get("open_positions", [])
     pos_lines = "\n".join(
-        f"  • {h['ticker']}: {h['shares']} sh, unrl {('+' if h['unreal_abs']>=0 else '−')}₹{abs(h['unreal_abs']):,.0f}"
+        f"  • {h['ticker']}{' ['+_METALS[h['ticker']]+']' if h['ticker'] in _METALS else ''}: "
+        f"{h['shares']} sh, unrl {('+' if h['unreal_abs']>=0 else '−')}₹{abs(h['unreal_abs']):,.0f}"
         for h in pos) or "  • none"
+    n_metal = sum(1 for h in pos if h["ticker"] in _METALS)
+    mix_line = f"Asset mix: {len(pos)-n_metal} equity · {n_metal} gold/silver\n" if pos else ""
     bench_lines = "\n".join(f"  • {b['name']}: {b['cagr']}% CAGR, Sharpe {b['sharpe']}"
                             for b in ctx.get("benchmarks", [])) or "  • n/a"
     return (
@@ -86,7 +133,7 @@ def evening_text(ctx):
         f"Closed trades: {ctx['n_closed']}  |  Win rate: {ctx['win_rate']}%  "
         f"| Max drawdown: {ctx['maxdd']}%\n"
         f"Missed/rejected signals today: {ctx.get('missed', 0)}\n"
-        f"Open positions ({len(pos)}):\n{pos_lines}\n"
+        f"Open positions ({len(pos)}):\n{mix_line}{pos_lines}\n"
         f"— Benchmarks ({ctx.get('bt_years','3')}y backtest) —\n{bench_lines}\n"
         f"Errors: {ctx.get('errors','none')}"
     )

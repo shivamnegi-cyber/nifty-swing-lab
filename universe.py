@@ -37,7 +37,20 @@ NIFTY_NEXT = [
     "OBEROIRLTY.NS",
 ]
 
+# Precious-metal ETFs that trade on the NSE in the normal equity/ETF segment —
+# so, unlike MCX gold/crude futures, these CAN be traded through the Groww API.
+# Adding them gives the portfolio real gold & silver exposure, which tends to move
+# differently from equities and so smooths the ride (helps the "gradual profit"
+# aim). Crude oil is deliberately NOT here: crude trades only on MCX, which the
+# Groww API does not support, so it can't be live-traded via the API.
+METAL_ETFS = [
+    "GOLDBEES.NS",    # Nippon India ETF Gold BeES — most liquid gold ETF
+    "SILVERBEES.NS",  # Nippon India Silver ETF
+]
+
 NIFTY100 = NIFTY50 + NIFTY_NEXT
+# Default universe now blends large/mid-cap equities with gold & silver ETFs.
+NIFTY100_PLUS_METALS = NIFTY100 + METAL_ETFS
 
 
 def get_universe(name: str = "nifty100"):
@@ -45,5 +58,11 @@ def get_universe(name: str = "nifty100"):
     if name in ("nifty50", "nifty_50", "n50"):
         return list(NIFTY50)
     if name in ("nifty100", "nifty_100", "n100"):
+        return list(NIFTY100_PLUS_METALS)       # equities + gold & silver ETFs
+    if name in ("nifty100_equity_only", "equity"):
         return list(NIFTY100)
-    raise SystemExit(f"Unknown universe '{name}'. Available: nifty50, nifty100")
+    raise SystemExit(f"Unknown universe '{name}'. Available: nifty50, nifty100, equity")
+
+
+# Which held tickers are commodities (for labelling in the dashboard/reports).
+METAL_SET = {t.replace(".NS", "") for t in METAL_ETFS}
