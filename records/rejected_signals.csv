@@ -250,6 +250,7 @@ date,ticker,reason
 2026-12-04,RELIANCE,no_open_slot
 2026-12-07,AXISBANK,no_open_slot
 2026-12-07,KOTAKBANK,no_open_slot
+2026-12-07,OBEROIRLTY,no_open_slot
 2026-12-07,HINDUNILVR,no_open_slot
 2026-12-07,CANBK,no_open_slot
 2026-12-07,CIPLA,no_open_slot
@@ -260,6 +261,7 @@ date,ticker,reason
 2026-12-07,DRREDDY,no_open_slot
 2026-12-07,WIPRO,no_open_slot
 2026-12-08,HINDUNILVR,no_open_slot
+2026-12-08,OBEROIRLTY,no_open_slot
 2026-12-08,BOSCHLTD,no_open_slot
 2026-12-08,TCS,no_open_slot
 2026-12-08,CIPLA,no_open_slot
@@ -273,3 +275,4 @@ date,ticker,reason
 2026-12-08,RELIANCE,no_open_slot
 2026-12-08,WIPRO,no_open_slot
 2026-12-08,IOC,no_open_slot
+2026-12-08,MPHASIS,no_open_slot
