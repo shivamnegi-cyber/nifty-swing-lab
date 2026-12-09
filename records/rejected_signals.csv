@@ -269,6 +269,8 @@ date,ticker,reason
 2026-12-08,TECHM,no_open_slot
 2026-12-08,GAIL,no_open_slot
 2026-12-08,SBILIFE,no_open_slot
+2026-12-08,DRREDDY,no_open_slot
+2026-12-08,PERSISTENT,no_open_slot
 2026-12-08,INFY,no_open_slot
 2026-12-08,RELIANCE,no_open_slot
 2026-12-08,WIPRO,no_open_slot
@@ -281,12 +283,17 @@ date,ticker,reason
 2026-12-09,HCLTECH,no_open_slot
 2026-12-09,BIOCON,no_open_slot
 2026-12-09,TCS,no_open_slot
+2026-12-09,ICICIBANK,no_open_slot
+2026-12-09,DRREDDY,no_open_slot
 2026-12-09,TECHM,no_open_slot
 2026-12-09,INFY,no_open_slot
 2026-12-09,GODREJPROP,no_open_slot
 2026-12-09,WIPRO,no_open_slot
+2026-12-09,ASIANPAINT,no_open_slot
+2026-12-09,HEROMOTOCO,no_open_slot
 2026-12-09,LT,no_open_slot
 2026-12-09,ZYDUSLIFE,no_open_slot
 2026-12-09,NTPC,no_open_slot
+2026-12-09,BAJFINANCE,no_open_slot
 2026-12-09,BAJAJFINSV,no_open_slot
 2026-12-09,TITAN,no_open_slot
