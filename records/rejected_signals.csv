@@ -1,9 +1,4 @@
 date,ticker,reason
-2026-11-17,HDFCLIFE,no_open_slot
-2026-11-17,AUROPHARMA,no_open_slot
-2026-11-17,EICHERMOT,no_open_slot
-2026-11-18,ETERNAL,no_open_slot
-2026-11-18,CANBK,no_open_slot
 2026-11-18,ASIANPAINT,no_open_slot
 2026-11-18,TVSMOTOR,no_open_slot
 2026-11-18,EICHERMOT,no_open_slot
@@ -276,7 +271,9 @@ date,ticker,reason
 2026-12-09,HEROMOTOCO,no_open_slot
 2026-12-09,LT,no_open_slot
 2026-12-09,ZYDUSLIFE,no_open_slot
+2026-12-09,NTPC,no_open_slot
 2026-12-09,BAJFINANCE,no_open_slot
+2026-12-09,BAJAJFINSV,no_open_slot
 2026-12-09,TITAN,no_open_slot
 2026-12-10,HCLTECH,no_open_slot
 2026-12-10,HINDUNILVR,no_open_slot
@@ -290,12 +287,15 @@ date,ticker,reason
 2026-12-10,POWERGRID,no_open_slot
 2026-12-10,SBILIFE,no_open_slot
 2026-12-10,MPHASIS,no_open_slot
+2026-12-10,AUROPHARMA,no_open_slot
 2026-12-10,WIPRO,no_open_slot
 2026-12-10,GODREJPROP,no_open_slot
 2026-12-10,HDFCLIFE,no_open_slot
+2026-12-10,HDFCAMC,no_open_slot
 2026-12-10,UNITDSPR,no_open_slot
 2026-12-10,ZYDUSLIFE,no_open_slot
 2026-12-10,JSWSTEEL,no_open_slot
 2026-12-10,LT,no_open_slot
+2026-12-10,CHOLAFIN,no_open_slot
 2026-12-10,TITAN,no_open_slot
 2026-12-10,BOSCHLTD,insufficient_cash
