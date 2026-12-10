@@ -1,4 +1,3 @@
 ticker,shares,entry_date,entry_price,stop_price,target_price,exit_date,exit_price,reason,pnl_abs,pnl_pct,days,partial
 HDFCAMC,2,2026-11-13,2740.1,2596.9,3026.4,2026-11-30,2596.9,STOP,-316.0,-5.77,17,False
 GODREJPROP,2,2026-11-30,1959.5,1825.1,2228.3,2026-12-04,1825.1,STOP,-290.0,-7.4,4,False
-TRENT,1,2026-12-04,3439.9,3265.1,3789.6,2026-12-10,3265.1,STOP,-194.0,-5.63,6,False
