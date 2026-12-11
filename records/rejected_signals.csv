@@ -1,13 +1,4 @@
 date,ticker,reason
-2026-11-16,BOSCHLTD,no_open_slot
-2026-11-16,HDFCLIFE,no_open_slot
-2026-11-16,EICHERMOT,no_open_slot
-2026-11-17,ITC,no_open_slot
-2026-11-17,MARUTI,no_open_slot
-2026-11-17,HDFCLIFE,no_open_slot
-2026-11-17,AUROPHARMA,no_open_slot
-2026-11-17,EICHERMOT,no_open_slot
-2026-11-18,ETERNAL,no_open_slot
 2026-11-18,CANBK,no_open_slot
 2026-11-18,ASIANPAINT,no_open_slot
 2026-11-18,TVSMOTOR,no_open_slot
@@ -299,3 +290,12 @@ date,ticker,reason
 2026-12-10,ZYDUSLIFE,no_open_slot
 2026-12-10,JSWSTEEL,no_open_slot
 2026-12-10,BOSCHLTD,insufficient_cash
+2026-12-11,BIOCON,no_open_slot
+2026-12-11,GAIL,no_open_slot
+2026-12-11,ZYDUSLIFE,no_open_slot
+2026-12-11,CANBK,no_open_slot
+2026-12-11,PIDILITIND,no_open_slot
+2026-12-11,MARICO,no_open_slot
+2026-12-11,GRASIM,no_open_slot
+2026-12-11,POWERGRID,no_open_slot
+2026-12-11,MOTHERSON,no_open_slot
