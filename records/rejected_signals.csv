@@ -1,8 +1,4 @@
 date,ticker,reason
-2026-11-23,TATACONSUM,no_open_slot
-2026-11-23,AXISBANK,no_open_slot
-2026-11-23,ULTRACEMCO,no_open_slot
-2026-11-23,TRENT,no_open_slot
 2026-11-23,ICICIBANK,no_open_slot
 2026-11-23,ITC,no_open_slot
 2026-11-23,TVSMOTOR,no_open_slot
@@ -284,11 +280,15 @@ date,ticker,reason
 2026-12-14,INFY,no_open_slot
 2026-12-14,ZYDUSLIFE,no_open_slot
 2026-12-14,MANKIND,no_open_slot
+2026-12-14,PIDILITIND,no_open_slot
 2026-12-14,INDIGO,no_open_slot
 2026-12-14,IOC,no_open_slot
+2026-12-14,TVSMOTOR,no_open_slot
+2026-12-14,ULTRACEMCO,no_open_slot
 2026-12-14,TITAN,no_open_slot
 2026-12-15,BOSCHLTD,no_open_slot
 2026-12-15,BIOCON,no_open_slot
+2026-12-15,PIDILITIND,no_open_slot
 2026-12-15,MANKIND,no_open_slot
 2026-12-15,SUNPHARMA,no_open_slot
 2026-12-15,INFY,no_open_slot
