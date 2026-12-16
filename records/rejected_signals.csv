@@ -1,12 +1,4 @@
 date,ticker,reason
-2026-11-20,CIPLA,no_open_slot
-2026-11-20,HEROMOTOCO,no_open_slot
-2026-11-20,HDFCLIFE,no_open_slot
-2026-11-20,MOTHERSON,no_open_slot
-2026-11-20,COFORGE,no_open_slot
-2026-11-23,MARUTI,no_open_slot
-2026-11-23,M&M,no_open_slot
-2026-11-23,HDFCBANK,no_open_slot
 2026-11-23,APOLLOHOSP,no_open_slot
 2026-11-23,TATACONSUM,no_open_slot
 2026-11-23,AXISBANK,no_open_slot
@@ -299,3 +291,11 @@ date,ticker,reason
 2026-12-14,TVSMOTOR,no_open_slot
 2026-12-14,ULTRACEMCO,no_open_slot
 2026-12-14,TITAN,no_open_slot
+2026-12-15,BOSCHLTD,no_open_slot
+2026-12-15,MANKIND,no_open_slot
+2026-12-15,SUNPHARMA,no_open_slot
+2026-12-15,INFY,no_open_slot
+2026-12-15,MOTHERSON,no_open_slot
+2026-12-15,HDFCLIFE,no_open_slot
+2026-12-15,BAJAJFINSV,no_open_slot
+2026-12-15,IOC,no_open_slot
