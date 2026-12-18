@@ -1,4 +1,6 @@
 date,ticker,reason
+2026-11-25,UNITDSPR,no_open_slot
+2026-11-25,HDFCBANK,no_open_slot
 2026-11-25,ITC,no_open_slot
 2026-11-25,EICHERMOT,no_open_slot
 2026-11-25,OBEROIRLTY,no_open_slot
@@ -291,9 +293,7 @@ date,ticker,reason
 2026-12-16,HDFCLIFE,no_open_slot
 2026-12-17,BIOCON,no_open_slot
 2026-12-17,SUNPHARMA,no_open_slot
-2026-12-17,TORNTPHARM,no_open_slot
 2026-12-17,LUPIN,no_open_slot
-2026-12-17,MANKIND,no_open_slot
 2026-12-17,TCS,no_open_slot
 2026-12-17,SIEMENS,no_open_slot
 2026-12-17,LT,no_open_slot
