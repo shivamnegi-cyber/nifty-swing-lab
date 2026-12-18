@@ -1,4 +1,5 @@
 date,ticker,reason
+2026-11-25,AMBUJACEM,no_open_slot
 2026-11-25,POWERGRID,no_open_slot
 2026-11-25,PIDILITIND,no_open_slot
 2026-11-25,MPHASIS,no_open_slot
@@ -287,7 +288,6 @@ date,ticker,reason
 2026-12-17,LT,no_open_slot
 2026-12-17,MOTHERSON,no_open_slot
 2026-12-17,HDFCAMC,no_open_slot
-2026-12-18,BIOCON,no_open_slot
 2026-12-18,LUPIN,no_open_slot
 2026-12-18,ZYDUSLIFE,no_open_slot
 2026-12-18,SUNPHARMA,no_open_slot
