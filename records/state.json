@@ -1,14 +1,14 @@
 {
-  "updated": "2026-12-21T19:52:03Z",
+  "updated": "2026-12-22T03:31:04Z",
   "mode": "paper",
   "start": "2026-11-13",
-  "asof": "2026-12-18",
-  "value": 30429.0,
+  "asof": "2026-12-21",
+  "value": 18200.0,
   "cash": 835.0,
-  "pnl_abs": 429.0,
-  "pnl_pct": 1.43,
+  "pnl_abs": -11800.0,
+  "pnl_pct": -39.33,
   "open_positions": 5,
   "n_closed": 4,
   "win_rate": 25.0,
-  "maxdd_pct": -5.2
+  "maxdd_pct": -41.6
 }
