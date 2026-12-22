@@ -1,10 +1,4 @@
 date,ticker,reason
-2026-11-26,HINDUNILVR,no_open_slot
-2026-11-26,ITC,no_open_slot
-2026-11-26,APOLLOHOSP,no_open_slot
-2026-11-26,OBEROIRLTY,no_open_slot
-2026-11-26,EICHERMOT,no_open_slot
-2026-11-26,ICICIBANK,no_open_slot
 2026-11-26,AUROPHARMA,no_open_slot
 2026-11-26,GODREJCP,no_open_slot
 2026-11-26,AXISBANK,no_open_slot
@@ -299,3 +293,9 @@ date,ticker,reason
 2026-12-21,M&M,no_open_slot
 2026-12-21,UNITDSPR,no_open_slot
 2026-12-21,IOC,no_open_slot
+2026-12-22,BOSCHLTD,no_open_slot
+2026-12-22,SUNPHARMA,no_open_slot
+2026-12-22,TITAN,no_open_slot
+2026-12-22,HDFCAMC,no_open_slot
+2026-12-22,INDUSINDBK,no_open_slot
+2026-12-22,IOC,no_open_slot
