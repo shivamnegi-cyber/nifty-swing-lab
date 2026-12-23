@@ -1,9 +1,4 @@
 date,ticker,reason
-2026-11-26,ULTRACEMCO,no_open_slot
-2026-11-26,ETERNAL,no_open_slot
-2026-11-26,GAIL,no_open_slot
-2026-11-26,SBILIFE,no_open_slot
-2026-11-26,HEROMOTOCO,no_open_slot
 2026-11-26,ADANIPORTS,no_open_slot
 2026-11-26,ICICIGI,no_open_slot
 2026-11-26,MOTHERSON,no_open_slot
@@ -299,3 +294,8 @@ date,ticker,reason
 2026-12-22,TITAN,no_open_slot
 2026-12-22,INDUSINDBK,no_open_slot
 2026-12-22,IOC,no_open_slot
+2026-12-23,ETERNAL,no_open_slot
+2026-12-23,LUPIN,no_open_slot
+2026-12-23,BANKBARODA,no_open_slot
+2026-12-23,TITAN,no_open_slot
+2026-12-23,KOTAKBANK,no_open_slot
