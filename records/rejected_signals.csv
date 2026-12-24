@@ -1,9 +1,4 @@
 date,ticker,reason
-2026-11-26,CIPLA,no_open_slot
-2026-11-26,COFORGE,no_open_slot
-2026-11-26,TCS,no_open_slot
-2026-11-26,INFY,no_open_slot
-2026-11-26,MPHASIS,no_open_slot
 2026-11-27,HDFCBANK,no_open_slot
 2026-11-27,GODREJPROP,no_open_slot
 2026-11-27,HINDUNILVR,no_open_slot
@@ -299,3 +294,8 @@ date,ticker,reason
 2026-12-23,TITAN,no_open_slot
 2026-12-23,KOTAKBANK,no_open_slot
 2026-12-23,HDFCAMC,no_open_slot
+2026-12-24,CIPLA,no_open_slot
+2026-12-24,AUROPHARMA,no_open_slot
+2026-12-24,APOLLOHOSP,no_open_slot
+2026-12-24,KOTAKBANK,no_open_slot
+2026-12-24,MARUTI,no_open_slot
