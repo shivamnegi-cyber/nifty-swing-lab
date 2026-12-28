@@ -1,7 +1,4 @@
 date,ticker,reason
-2026-11-27,HDFCBANK,no_open_slot
-2026-11-27,GODREJPROP,no_open_slot
-2026-11-27,HINDUNILVR,no_open_slot
 2026-11-27,DABUR,no_open_slot
 2026-11-27,OBEROIRLTY,no_open_slot
 2026-11-27,AXISBANK,no_open_slot
@@ -299,3 +296,6 @@ date,ticker,reason
 2026-12-24,APOLLOHOSP,no_open_slot
 2026-12-24,KOTAKBANK,no_open_slot
 2026-12-24,MARUTI,no_open_slot
+2026-12-28,LUPIN,no_open_slot
+2026-12-28,INDUSINDBK,no_open_slot
+2026-12-28,GRASIM,no_open_slot
