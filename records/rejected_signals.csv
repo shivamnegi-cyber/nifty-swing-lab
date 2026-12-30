@@ -1,8 +1,4 @@
 date,ticker,reason
-2026-11-27,DABUR,no_open_slot
-2026-11-27,OBEROIRLTY,no_open_slot
-2026-11-27,AXISBANK,no_open_slot
-2026-11-27,HDFCLIFE,no_open_slot
 2026-11-27,GODREJCP,no_open_slot
 2026-11-27,ETERNAL,no_open_slot
 2026-11-27,HEROMOTOCO,no_open_slot
@@ -299,3 +295,7 @@ date,ticker,reason
 2026-12-28,LUPIN,no_open_slot
 2026-12-28,INDUSINDBK,no_open_slot
 2026-12-28,GRASIM,no_open_slot
+2026-12-30,SUNPHARMA,no_open_slot
+2026-12-30,IOC,no_open_slot
+2026-12-30,TORNTPHARM,no_open_slot
+2026-12-30,HDFCBANK,no_open_slot
