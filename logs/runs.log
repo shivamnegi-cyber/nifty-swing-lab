@@ -338,3 +338,4 @@
 2026-12-31T03:30:57Z	open	OK	value=30220.0 open=5 closed=7
 2026-12-31T04:30:57Z	midday	OK	value=29935.0 open=5 closed=7
 2026-12-31T06:30:59Z	midday	OK	value=29800.0 open=5 closed=7
+2026-12-31T08:31:18Z	preclose	OK	value=29913.0 open=5 closed=7
