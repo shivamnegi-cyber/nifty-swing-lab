@@ -1,4 +1,8 @@
 date,ticker,reason
+2026-11-30,WIPRO,no_open_slot
+2026-11-30,HCLTECH,no_open_slot
+2026-12-01,ICICIBANK,no_open_slot
+2026-12-01,OBEROIRLTY,no_open_slot
 2026-12-01,INDIGO,no_open_slot
 2026-12-01,ITC,no_open_slot
 2026-12-01,HINDUNILVR,no_open_slot
@@ -291,11 +295,7 @@ date,ticker,reason
 2026-12-31,AUROPHARMA,no_open_slot
 2026-12-31,IOC,no_open_slot
 2026-12-31,BAJFINANCE,no_open_slot
-2026-12-31,TORNTPHARM,no_open_slot
 2026-12-31,ABB,no_open_slot
-2026-12-31,MANKIND,no_open_slot
 2026-12-31,POWERGRID,no_open_slot
-2026-12-31,GRASIM,no_open_slot
 2026-12-31,LUPIN,no_open_slot
 2026-12-31,TRENT,no_open_slot
-2026-12-31,TVSMOTOR,no_open_slot
