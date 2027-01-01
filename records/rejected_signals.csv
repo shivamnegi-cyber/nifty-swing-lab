@@ -1,9 +1,4 @@
 date,ticker,reason
-2026-12-01,ITC,no_open_slot
-2026-12-01,HINDUNILVR,no_open_slot
-2026-12-01,HDFCLIFE,no_open_slot
-2026-12-01,TRENT,no_open_slot
-2026-12-01,GAIL,no_open_slot
 2026-12-01,ULTRACEMCO,no_open_slot
 2026-12-01,UNITDSPR,no_open_slot
 2026-12-01,SBILIFE,no_open_slot
@@ -290,11 +285,16 @@ date,ticker,reason
 2026-12-31,AUROPHARMA,no_open_slot
 2026-12-31,IOC,no_open_slot
 2026-12-31,BAJFINANCE,no_open_slot
+2026-12-31,TORNTPHARM,no_open_slot
 2026-12-31,ABB,no_open_slot
+2026-12-31,MANKIND,no_open_slot
 2026-12-31,POWERGRID,no_open_slot
+2026-12-31,GRASIM,no_open_slot
 2026-12-31,LUPIN,no_open_slot
 2026-12-31,TRENT,no_open_slot
+2026-12-31,TVSMOTOR,no_open_slot
 2027-01-01,EICHERMOT,no_open_slot
+2027-01-01,MANKIND,no_open_slot
 2027-01-01,POWERGRID,no_open_slot
 2027-01-01,ICICIGI,no_open_slot
 2027-01-01,KOTAKBANK,no_open_slot
